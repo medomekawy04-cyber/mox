@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | MOX Academy</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee5ff, #d9f8ef);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 35px;
+            width: 420px;
+            max-width: 100%;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 50px #6d28d920;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            color: #26232b;
+        }
+
+        .academy {
+            color: #6d28d9;
+            letter-spacing: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background: #6d28d9;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        button:hover {
+            background: #5b21b6;
+        }
+
+        a {
+            color: #6d28d9;
+            text-decoration: none;
+        }
+
+        p {
+            color: #615b6b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">MOX</div>
+    <div class="academy">ACADEMY</div>
+
+    <h2>مرحباً بعودتك</h2>
+    <p>سجل دخولك وواصل رحلتك في البرمجة</p>
+
+    <form id="loginForm">
+
+        <input type="email"
+               placeholder="البريد الإلكتروني"
+               autocomplete="email"
+               required>
+
+        <input type="password"
+               placeholder="كلمة المرور"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit">تسجيل الدخول</button>
+
+    </form>
+
+    <p id="message" role="status"></p>
+    <p>
+    ليس لديك حساب؟
+    <a href="register.html">إنشاء حساب جديد</a>
+</p>
+
+    <p>
+        <a href="index.html">العودة للصفحة الرئيسية</a>
+    </p>
+
+</div>
+
+<script>
+    document.getElementById("loginForm")
+    .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("message").textContent =
+            "لم يتم ربط قاعدة البيانات بعد";
+    });
+</script>
+
+</body>
+</html>
