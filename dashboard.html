@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>لوحة التحكم | MOX Academy</title>
+
+<style>
+
+:root {
+    --purple: #6d28d9;
+    --light: #eee5ff;
+    --mint: #d9f8ef;
+    --background: #f8f7fc;
+    --white: #ffffff;
+    --text: #26232b;
+    --muted: #615b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+/* القائمة الجانبية */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: white;
+    position: fixed;
+    right: 0;
+    top: 0;
+    padding: 25px 18px;
+    border-left: 1px solid #e8e2ee;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 0 0 20px #c4b5fd;
+}
+
+.academy {
+    color: var(--purple);
+    text-align: center;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.menu button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: right;
+    padding: 16px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: var(--light);
+    color: var(--purple);
+}
+
+.menu .logout {
+    color: #dc2626;
+    margin-top: 20px;
+}
+
+/* المحتوى الرئيسي */
+
+.main {
+    margin-right: 250px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.topbar h2 {
+    margin: 0;
+}
+
+.profile {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 15px;
+    color: var(--purple);
+    border: 1px solid #e8e2ee;
+}
+
+.welcome {
+    background: linear-gradient(
+        120deg,
+        #eee5ff,
+        #d9f8ef
+    );
+    padding: 35px;
+    border-radius: 25px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin-top: 0;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.demo {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* الإحصائيات */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat {
+    padding: 24px;
+    border-radius: 20px;
+}
+
+.stat h2 {
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.stat p {
+    margin: 0;
+}
+
+.purple {
+    background: #eee5ff;
+    color: #6d28d9;
+}
+
+.green {
+    background: #d9f8ef;
+    color: #0f766e;
+}
+
+.orange {
+    background: #fff1df;
+    color: #c2410c;
+}
+
+.pink {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+/* الكورسات */
+
+.section-title {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.course {
+    background: white;
+    border: 1px solid #e8e2ee;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.course-header h3 {
+    margin: 0;
+}
+
+.progress {
+    height: 10px;
+    background: #eeeaf2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #6d28d9,
+        #a78bfa
+    );
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #5b21b6;
+}
+
+/* الصفحات الداخلية */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #e8e2ee;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+/* محرر الأكواد */
+
+textarea {
+    width: 100%;
+    min-height: 260px;
+    background: #27232e;
+    color: #d9f8ef;
+    padding: 20px;
+    border-radius: 15px;
+    border: none;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    direction: ltr;
+    text-align: left;
+    resize: vertical;
+}
+
+iframe {
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* الإعدادات */
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin: 10px 0 20px;
+    font-size: 15px;
+}
+
+#settingsMessage {
+    color: #0f766e;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 10px;
+    font-size: 13px;
+}
+
+/* الموبايل */
+
+@media (max-width: 1000px) {
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-left: none;
+    }
+
+    .academy {
+        margin-bottom: 20px;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .menu button {
+        text-align: center;
+        font-size: 13px;
+        padding: 12px;
+        margin: 0;
+    }
+
+    .menu .logout {
+        margin-top: 0;
+    }
+
+    .main {
+        margin-right: 0;
+        padding: 15px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .stat {
+        padding: 18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- القائمة الجانبية -->
+
+<aside class="sidebar">
+
+    <div class="logo">MOX</div>
+    <div class="academy">ACADEMY</div>
+
+    <div class="menu">
+
+        <button class="active"
+                onclick="showPage('home', this)">
+            ▦ لوحة التحكم
+        </button>
+
+        <button onclick="showPage('courses', this)">
+            📚 كورساتي
+        </button>
+
+        <button onclick="showPage('projects', this)">
+            📁 مشاريعي
+        </button>
+
+        <button onclick="showPage('editor', this)">
+            &lt;/&gt; محرر الأكواد
+        </button>
+
+        <button onclick="showPage('certificates', this)">
+            🏆 شهاداتي
+        </button>
+
+        <button onclick="showPage('settings', this)">
+            ⚙ الإعدادات
+        </button>
+
+        <button onclick="location.href='index.html'">
+            ⌂ الصفحة الرئيسية
+        </button>
+
+        <button class="logout"
+                onclick="location.href='login.html'">
+            ↪ العودة لتسجيل الدخول
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- المحتوى الرئيسي -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h2 id="pageTitle">لوحة التحكم</h2>
+
+        <div class="profile">
+            👤 <span id="profileName">طالب MOX</span>
+        </div>
+
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+
+    <section id="home" class="page active">
+
+        <div class="welcome">
+
+            <h1>
+                أهلاً بك، <span id="welcomeName">طالب MOX</span> 👋
+            </h1>
+
+            <p>
+                استمر في التعلم، وطوّر مهاراتك،
+                وحوّل أفكارك إلى مشاريع حقيقية.
+            </p>
+
+            <span class="demo">
+                لوحة تحكم تجريبية — MOX Academy
+            </span>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat purple">
+                📚
+                <h2>3</h2>
+                <p>كورساتي</p>
+            </div>
+
+            <div class="stat green">
+                ✓
+                <h2 id="completedLessons">12</h2>
+                <p>الدروس المكتملة</p>
+            </div>
+
+            <div class="stat orange">
+                &lt;/&gt;
+                <h2>2</h2>
+                <p>مشاريع تدريبية</p>
+            </div>
+
+            <div class="stat pink">
+                🏆
+                <h2>0</h2>
+                <p>الشهادات</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">
+            واصل التعلم
+        </h2>
+
+        <div id="homeCourses"></div>
+
+    </section>
+
+    <!-- صفحة الكورسات -->
+
+    <section id="courses" class="page">
+
+        <h2>كورساتي التعليمية</h2>
+
+        <div id="allCourses"></div>
+
+        <a href="index.html#courses" class="btn">
+            اكتشف كورسات جديدة
+        </a>
+
+    </section>
+
+    <!-- صفحة المشاريع -->
+
+    <section id="projects" class="page">
+
+        <h2>MOX Projects</h2>
+
+        <div class="card">
+
+            <h3>01 — MOX Restaurant</h3>
+
+            <p>
+                مشروع تصميم منيو إلكتروني للمطاعم
+                باستخدام HTML وCSS وJavaScript.
+            </p>
+
+            <button class="btn"
+                    onclick="openProject('restaurant')">
+                ابدأ المشروع
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h3>02 — MOX Portfolio</h3>
+
+            <p>
+                مشروع إنشاء موقع شخصي احترافي
+                لعرض مهاراتك وأعمالك البرمجية.
+            </p>
+
+            <button class="btn"
+                    onclick="openProject('portfolio')">
+                ابدأ المشروع
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- محرر الأكواد -->
+
+    <section id="editor" class="page">
+
+        <div class="card">
+
+            <h2>MOX Code Editor</h2>
+
+            <p>
+                اكتب أكواد HTML وCSS وJavaScript
+                وشاهد النتيجة مباشرة.
+            </p>
+
+            <textarea id="codeInput" spellcheck="false"><h1 style="color: purple;">
+Hello MOX Academy
+</h1>
+
+<p>My first project!</p>
+
+<button>MOX</button></textarea>
+
+            <div class="editor-actions">
+
+                <button class="btn" onclick="runCode()">
+                    ▶ تشغيل الكود
+                </button>
+
+                <button class="btn" onclick="clearCode()">
+                    مسح الكود
+                </button>
+
+                <button class="btn" onclick="downloadCode()">
+                    تحميل المشروع
+                </button>
+
+            </div>
+
+            <h3>النتيجة</h3>
+
+            <iframe id="output"
+                    title="معاينة الكود"
+                    sandbox="allow-scripts">
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <!-- الشهادات -->
+
+    <section id="certificates" class="page">
+
+        <div class="card">
+
+            <h2>🏆 شهاداتي</h2>
+
+            <p>
+                لا توجد شهادات حقيقية حتى الآن.
+                سيتم تفعيل الشهادات بعد إضافة
+                الدروس والاختبارات ونظام التقييم.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- الإعدادات -->
+
+    <section id="settings" class="page">
+
+        <div class="card">
+
+            <h2>إعدادات الملف الشخصي</h2>
+
+            <label for="studentName">اسم الطالب</label>
+
+            <input type="text"
+                   id="studentName"
+                   maxlength="80"
+                   placeholder="اكتب اسمك">
+
+            <button class="btn" onclick="saveProfile()">
+                حفظ التعديلات
+            </button>
+
+            <p id="settingsMessage" role="status"></p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        MOX Academy © 2026 — Learn. Code. Build.
+    </footer>
+
+</main>
+
+<script>
+
+/* التنقل بين الصفحات */
+
+const pageTitles = {
+    home: "لوحة التحكم",
+    courses: "كورساتي",
+    projects: "مشاريعي",
+    editor: "محرر الأكواد",
+    certificates: "شهاداتي",
+    settings: "الإعدادات"
+};
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page")
+    .forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId)
+    .classList.add("active");
+
+    document.querySelectorAll(".menu button")
+    .forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    document.getElementById("pageTitle")
+    .textContent = pageTitles[pageId];
+
+    window.scrollTo(0, 0);
+
+}
+
+/* بيانات تجريبية للكورسات */
+
+const courses = [
+
+    { title: "HTML & CSS", progress: 75 },
+
+    { title: "JavaScript", progress: 45 },
+
+    { title: "Python", progress: 20 }
+
+];
+
+function renderCourses() {
+
+    const html = courses.map((course, index) => `
+
+        <div class="course">
+
+            <div class="course-header">
+
+                <h3>${course.title}</h3>
+
+                <strong>${course.progress}%</strong>
+
+            </div>
+
+            <div class="progress">
+
+                <div class="progress-bar"
+                     style="width:${course.progress}%">
+                </div>
+
+            </div>
+
+            <button class="btn"
+                    onclick="completeLesson(${index})"
+                    ${course.progress === 100 ? "disabled" : ""}>
+
+                ${course.progress === 100
+                    ? "تم الإكمال ✓"
+                    : "إكمال خطوة تدريبية"}
+
+            </button>
+
+        </div>
+
+    `).join("");
+
+    document.getElementById("homeCourses")
+    .innerHTML = html;
+
+    document.getElementById("allCourses")
+    .innerHTML = html;
+
+}
+
+let completed = 12;
+
+function completeLesson(index) {
+
+    if (courses[index].progress >= 100) {
+        return;
+    }
+
+    courses[index].progress = Math.min(
+        100,
+        courses[index].progress + 5
+    );
+
+    completed++;
+
+    document.getElementById("completedLessons")
+    .textContent = completed;
+
+    renderCourses();
+
+}
+
+/* تشغيل محرر الأكواد */
+
+function runCode() {
+
+    const code =
+        document.getElementById("codeInput").value;
+
+    document.getElementById("output").srcdoc = code;
+
+}
+
+function clearCode() {
+
+    document.getElementById("codeInput").value = "";
+
+    runCode();
+
+}
+
+/* تحميل الكود كملف HTML */
+
+function downloadCode() {
+
+    const code =
+        document.getElementById("codeInput").value;
+
+    const blob = new Blob(
+        [code],
+        { type: "text/html;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "mox-project.html";
+
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+/* المشاريع التدريبية */
+
+function openProject(project) {
+
+    const editor =
+        document.getElementById("codeInput");
+
+    if (project === "restaurant") {
+
+        editor.value = `<h1>MOX Restaurant</h1>
+
+<h2>Our Menu</h2>
+
+<p>Pizza - 100 EGP</p>
+
+<p>Burger - 80 EGP</p>
+
+<button>Order Now</button>`;
+
+    } else {
+
+        editor.value = `<h1>My Portfolio</h1>
+
+<h2>MOX Developer</h2>
+
+<p>Welcome to my website.</p>
+
+<h3>My Projects</h3>
+
+<p>My first MOX project.</p>`;
+
+    }
+
+    showPage(
+        "editor",
+        document.querySelectorAll(".menu button")[3]
+    );
+
+    runCode();
+
+}
+
+/* تعديل الاسم التجريبي */
+
+function saveProfile() {
+
+    const name =
+        document.getElementById("studentName")
+        .value.trim();
+
+    if (name.length < 2) {
+
+        document.getElementById("settingsMessage")
+        .textContent = "من فضلك اكتب اسماً صحيحاً.";
+
+        return;
+
+    }
+
+    document.getElementById("profileName")
+    .textContent = name;
+
+    document.getElementById("welcomeName")
+    .textContent = name;
+
+    document.getElementById("settingsMessage")
+    .textContent = "تم تعديل الاسم في الجلسة الحالية.";
+
+}
+
+/* تشغيل الوظائف عند فتح الصفحة */
+
+renderCourses();
+
+runCode();
+
+</script>
+
+</body>
+</html>

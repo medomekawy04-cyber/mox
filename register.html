@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إنشاء حساب | MOX Academy</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #eee5ff, #d9f8ef);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            color: #26232b;
+        }
+
+        .register-box {
+            background: white;
+            width: 460px;
+            max-width: 100%;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px #6d28d925;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #26232b;
+            text-shadow: 0 0 20px #c4b5fd;
+        }
+
+        .academy {
+            text-align: center;
+            color: #6d28d9;
+            letter-spacing: 6px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #615b6b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ded9e7;
+            background: #faf9fc;
+            border-radius: 11px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #6d28d9;
+            box-shadow: 0 0 0 3px #eee5ff;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-left: 75px;
+        }
+
+        .show-password {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6d28d9;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #5b21b6;
+            box-shadow: 0 8px 25px #6d28d940;
+            transform: translateY(-2px);
+        }
+
+        a {
+            color: #6d28d9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .success {
+            background: #d9f8ef;
+            color: #0f766e;
+        }
+
+        @media (max-width: 500px) {
+            .register-box {
+                padding: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <div class="logo">MOX</div>
+
+        <div class="academy">ACADEMY</div>
+
+        <h2>ابدأ مستقبلك الآن</h2>
+
+        <p>أنشئ حسابك وانضم إلى مجتمع MOX Academy</p>
+
+        <form id="registerForm">
+
+            <label for="name">الاسم بالكامل</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="اكتب اسمك بالكامل"
+                autocomplete="name"
+                minlength="2"
+                required
+            >
+
+            <label for="email">البريد الإلكتروني</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="example@gmail.com"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="8 أحرف على الأقل"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    onclick="togglePassword('password', this)"
+                >
+                    إظهار
+                </button>
+
+            </div>
+
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="أعد كتابة كلمة المرور"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    onclick="togglePassword('confirmPassword', this)"
+                >
+                    إظهار
+                </button>
+
+            </div>
+
+            <label for="level">مستواك في البرمجة</label>
+
+            <select id="level" required>
+
+                <option value="">اختر مستواك</option>
+
+                <option value="beginner">مبتدئ</option>
+
+                <option value="intermediate">متوسط</option>
+
+                <option value="advanced">متقدم</option>
+
+                <option value="professional">محترف</option>
+
+            </select>
+
+            <button type="submit" class="register-btn">
+                إنشاء حساب جديد
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <p>
+            لديك حساب بالفعل؟
+            <a href="login.html">تسجيل الدخول</a>
+        </p>
+
+        <p>
+            <a href="index.html">العودة للصفحة الرئيسية</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        function togglePassword(id, button) {
+
+            const field = document.getElementById(id);
+
+            if (field.type === "password") {
+
+                field.type = "text";
+                button.textContent = "إخفاء";
+
+            } else {
+
+                field.type = "password";
+                button.textContent = "إظهار";
+
+            }
+
+        }
+
+        document.getElementById("registerForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const message =
+                document.getElementById("message");
+
+            message.style.display = "block";
+
+            if (name.length < 2) {
+
+                message.className = "error";
+
+                message.textContent =
+                    "من فضلك اكتب اسمك بشكل صحيح.";
+
+                return;
+
+            }
+
+            if (password.length < 8) {
+
+                message.className = "error";
+
+                message.textContent =
+                    "كلمة المرور يجب ألا تقل عن 8 أحرف.";
+
+                return;
+
+            }
+
+            if (password !== confirmPassword) {
+
+                message.className = "error";
+
+                message.textContent =
+                    "كلمتا المرور غير متطابقتين.";
+
+                return;
+
+            }
+
+            message.className = "success";
+
+            message.textContent =
+                "البيانات صحيحة. سيتم تفعيل إنشاء الحساب بعد ربط قاعدة البيانات.";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
